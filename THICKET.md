@@ -15,7 +15,7 @@ Scripts are written in Janet; nothing beyond Janet's standard library and `git` 
 | `words.janet` | Word count of a Markdown file: `janet words.janet paper.md` |
 | `reading-edition.janet` | Reading edition PDF: `janet reading-edition.janet paper.md build/<name>.pdf` |
 | `templates/` | The files `init.janet` renders into the paper's root |
-| `skills/` | The `new-paper` skill, one folder per agent |
+| `skills/` | The `new-paper` and `review-paper` skills, one folder per agent |
 
 Bibliographic metadata (title, subtitle, author, date, language, bibliography) goes in the YAML front matter of `paper.md`.
 Workflow state (slug, kind, status, scaffold version, venue, submission and publication records) goes in `paper.jdn`.
@@ -56,11 +56,13 @@ An empty value drops the whole line, except for `{{name|q}}` in `.jdn` files, wh
 ## Installing the skills
 
 The `new-paper` skill runs the dialogue for making a paper.
+The `review-paper` skill writes a review of a paper into its `reviews/` folder; for now it exists only for Claude Code.
 Each agent has its own version:
 
 - **Claude Code:** copy `skills/claude/new-paper/` to `~/.claude/skills/new-paper/`.
 - **Codex:** follow the installation notes in `skills/codex/new-paper/`.
 - **Copilot CLI:** follow the installation notes in `skills/copilot/new-paper/`.
+- **Claude Code, `review-paper`:** copy `skills/claude/review-paper/` to `~/.claude/skills/review-paper/`.
 
 The contract between the skills and the scaffold is `init.janet` as documented here.
 The skills are only the dialogue on top of it; if they disagree, this file wins.
