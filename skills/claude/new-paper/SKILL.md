@@ -32,7 +32,7 @@ Ask in one message:
 - title (required);
 - subtitle (optional);
 - language (default `en`);
-- kind: `article` or `report` (default `article`).
+- kind: `article`, `report` or `thesis` (default `article`).
 
 The author is `git config user.name`.
 

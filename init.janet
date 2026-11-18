@@ -1,7 +1,7 @@
 # Fill the templates into a new paper.
 #
 #   janet init.janet --title "…" [--subtitle "…"] --slug <slug> --lang <language>
-#                    --kind article|report --author "…" [--date YYYY-MM-DD]
+#                    --kind article|report|thesis --author "…" [--date YYYY-MM-DD]
 #
 # Runs in a fresh clone of paper-thicket. Renders every file in templates/
 # to the same relative path in the repository root, creates the empty
@@ -13,10 +13,14 @@
 # it as a double-quoted string, valid both in YAML and in JDN. An empty
 # value drops the whole line, except {{name|q}} in .jdn files, which
 # renders as nil.
+#
+# Line guards: a line starting with {{name=value}} is kept, without the
+# guard, only when name has that value; {{name!=value}} only when it has
+# not. For example, {{kind=thesis}} marks a line for theses only.
 
 (def usage
   ``usage: janet init.janet --title "…" [--subtitle "…"] --slug <slug> --lang <language>
-                         --kind article|report --author "…" [--date YYYY-MM-DD]``)
+                         --kind article|report|thesis --author "…" [--date YYYY-MM-DD]``)
 
 (def flags {"--title" :title "--subtitle" :subtitle "--slug" :slug "--lang" :lang
             "--kind" :kind "--author" :author "--date" :date})
@@ -122,8 +126,16 @@
   "Render text with values. jdn? selects the .jdn rule for empty |q values."
   [text values jdn?]
   (def out @[])
-  (each line (string/split "\n" text)
+  (def word '(some (+ (range "az" "AZ" "09") "_")))
+  (def guard-peg (peg/compile ~(* "{{" (<- ,word) (<- (+ "!=" "=")) (<- ,word) "}}" (<- (any 1)))))
+  (each whole (string/split "\n" text)
+    (var line whole)
     (var drop false)
+    (when-let [[name op want rest] (peg/match guard-peg whole)]
+      (def v (values name))
+      (when (nil? v) (error (string "unknown placeholder: {{" name op want "}}")))
+      (set line rest)
+      (set drop (= (= v want) (= op "!="))))
     (defn fill [name filter]
       (def v (values name))
       (when (nil? v) (error (string "unknown placeholder: {{" name "}}")))
@@ -138,7 +150,6 @@
           (do (set drop true) ""))
 
         (error (string "unknown filter: {{" name "|" filter "}}"))))
-    (def word '(some (+ (range "az" "AZ" "09") "_")))
     (def rendered
       (first (peg/match ~(% (any (+ (/ (* "{{" (<- ,word) (+ (* "|" (<- ,word)) (constant nil)) "}}")
                                        ,fill)
@@ -166,8 +177,8 @@
       (fail 2 "--" key " must be a single line")))
   (unless (peg/match slug-peg (opts :slug))
     (fail 2 "--slug must match ^[a-z0-9]+(-[a-z0-9]+)*$: " (opts :slug)))
-  (unless (index-of (opts :kind) ["article" "report"])
-    (fail 2 "--kind must be article or report: " (opts :kind)))
+  (unless (index-of (opts :kind) ["article" "report" "thesis"])
+    (fail 2 "--kind must be article, report or thesis: " (opts :kind)))
   (def date (or (opts :date) (today)))
   (def date-long (long-date date))
   (unless date-long (fail 2 "--date must be a valid YYYY-MM-DD date: " date))

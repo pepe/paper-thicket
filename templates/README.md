@@ -16,8 +16,10 @@
 | Path | Contents |
 |---|---|
 | `TELOS.md` | Whose condition this {{kind}} should change, and why |
-| `paper.md` | The {{kind}}, one sentence per line. Its front matter holds the bibliographic metadata |
-| `ledger.md` | Decisions, with stable IDs (`D-001`) |
+{{kind!=thesis}}| `paper.md` | The {{kind}}, one sentence per line. Its front matter holds the bibliographic metadata |
+{{kind=thesis}}| `paper.md` | The thesis's own text: introduction and conclusion, one sentence per line. Its front matter holds the bibliographic metadata |
+{{kind!=thesis}}| `ledger.md` | Decisions, with stable IDs (`D-001`) |
+{{kind=thesis}}| `ledger.md` | The programme ledger: decisions, with stable IDs (`D-001`); a decision may adopt one from a chapter's repository |
 | `sources-log.md` | Every source proposed, who proposed it, and what became of it |
 | `references.bib` | Bibliography (BibTeX) of verified sources; cite as `[@key]` |
 | `paper.jdn` | Workflow state: status, scaffold version, submission and publication records |
@@ -28,6 +30,13 @@
 | `build/` | Not in Git: generated output |
 | `*.janet`, `templates/`, `extras/`, `skills/`, `THICKET.md`, `AGENTS.md` | Scaffold from paper-thicket; update with `git pull thicket main` |
 
+{{kind=thesis}}## Chapters
+{{kind=thesis}}
+{{kind=thesis}}The chapters are paper repositories, each cited by name and tag.
+{{kind=thesis}}
+{{kind=thesis}}| Chapter | Repository | Tag |
+{{kind=thesis}}|---|---|---|
+{{kind=thesis}}
 ## Workflow
 
 1. The author writes `paper.md` and decides. Only the author commits to `main`, or a tool acting on his explicit instruction under his identity, with `Drafted-by:` naming the tool (for example, the initialization commit made by `/new-paper`).

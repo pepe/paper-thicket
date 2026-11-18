@@ -39,7 +39,7 @@ The `/new-paper` skill does this. By hand:
 3. In the new folder:
 
    ```
-   janet init.janet --title "…" [--subtitle "…"] --slug <slug> --lang <language> --kind article|report --author "…" [--date YYYY-MM-DD]
+   janet init.janet --title "…" [--subtitle "…"] --slug <slug> --lang <language> --kind article|report|thesis --author "…" [--date YYYY-MM-DD]
    ```
 
    - `--slug` matches `^[a-z0-9]+(-[a-z0-9]+)*$`.
@@ -49,6 +49,18 @@ The `/new-paper` skill does this. By hand:
    - It does not commit and does not touch Git configuration or remotes.
 4. One commit: `Initialize paper: <title>`.
 
+Only the author commits to `main`, or a tool acting on his explicit instruction under his identity, with `Drafted-by:` naming the tool (for example, the initialization commit made by `/new-paper`).
+
+Placeholders in templates: `{{title}}`, `{{subtitle}}`, `{{slug}}`, `{{author}}`, `{{language}}`, `{{kind}}`, `{{date}}`, `{{date_long}}` (`12 November 2026`) and `{{thicket_version}}` (the scaffold's commit).
+`{{name}}` inserts plain text; `{{name|q}}` inserts a double-quoted string, valid both in YAML and in JDN.
+An empty value drops the whole line, except for `{{name|q}}` in `.jdn` files, which renders as `nil`.
+A line starting with `{{name=value}}` is kept, without the guard, only when the value matches; `{{name!=value}}` only when it does not (for example, `{{kind=thesis}}`).
+
+### Kinds
+
+- `article` and `report`: one paper, one repository.
+- `thesis`: a thesis by publication. Its chapters are paper repositories, listed in the README by name and tag; `paper.md` holds the thesis's own text, the introduction and conclusion; `ledger.md` is the programme ledger, whose decisions may adopt decisions of a chapter's repository, named by repository and tag (for example, "adopts D-010 of dissertation-theme-report at proposal-2026-11-18").
+
 ### The paper's own remote
 
 When the paper gets a repository of its own, add it as `origin` and make `main` track it:
@@ -57,12 +69,6 @@ When the paper gets a repository of its own, add it as `origin` and make `main` 
 - remote that already has `main`: `git remote add origin <url>`, `git fetch origin`, then `git branch -u origin/main main`.
 
 Until then `main` has no upstream, and nothing defaults to `thicket`.
-
-Only the author commits to `main`, or a tool acting on his explicit instruction under his identity, with `Drafted-by:` naming the tool (for example, the initialization commit made by `/new-paper`).
-
-Placeholders in templates: `{{title}}`, `{{subtitle}}`, `{{slug}}`, `{{author}}`, `{{language}}`, `{{kind}}`, `{{date}}`, `{{date_long}}` (`12 November 2026`) and `{{thicket_version}}` (the scaffold's commit).
-`{{name}}` inserts plain text; `{{name|q}}` inserts a double-quoted string, valid both in YAML and in JDN.
-An empty value drops the whole line, except for `{{name|q}}` in `.jdn` files, which renders as `nil`.
 
 ## Installing the skills
 
