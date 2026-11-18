@@ -15,14 +15,14 @@
 
 | Path | Contents |
 |---|---|
-| `paper.md` | The paper, one sentence per line. Its front matter holds the bibliographic metadata |
 | `TELOS.md` | Whose condition this paper should change, and why |
+| `paper.md` | The paper, one sentence per line. Its front matter holds the bibliographic metadata |
 | `ledger.md` | Decisions, with stable IDs (`D-001`) |
 | `references.bib` | Bibliography (BibTeX); cite as `[@key]` |
 | `paper.jdn` | Workflow state: status, scaffold version, submission and publication records |
 | `figures/` | Figures and their sources |
 | `reviews/` | Reviews, one file each |
-| `readings/` | Reading editions worth keeping |
+| `readings/` | Reading editions and handouts worth keeping |
 | `private/` | Not in Git: chat exports, participant data |
 | `build/` | Not in Git: generated output |
 | `*.janet`, `templates/`, `skills/`, `THICKET.md`, `AGENTS.md` | Scaffold from paper-thicket; update with `git pull thicket main` |
@@ -30,8 +30,8 @@
 ## Workflow
 
 1. The author writes `paper.md` and decides. Only the author commits to `main`, or a tool acting on his explicit instruction under his identity, with `Drafted-by:` naming the tool (for example, the initialization commit made by `/new-paper`).
-2. Language corrections come on `edit/<yyyy-mm-dd>-<scope>` branches: grammar, spelling and punctuation only.
+2. AI assistants work only on `edit/<yyyy-mm-dd>-<scope>` branches: language corrections (grammar, spelling and punctuation only) and drafts the author asked for, each commit marked with `Drafted-by:`. The author reviews and merges.
 3. Reviews are files in `reviews/`. They never edit the paper.
 4. Commits carry trailers: `Words:`, `Drafted-by:`, `Reviewed-by:`, `Refs:`.
-5. Versions are Git tags (`v0.1`, ...). When tagging, update `draft` and `date` in the front matter of `paper.md`.
+5. Versions live in the front matter: `draft` and `date` in `paper.md`, and `version` in `slides.md` if there are slides. Frozen states are annotated tags; a release gets its own tag. Each tag is recorded in `ledger.md`.
 6. Status values: `concept`, `draft`, `revision`, `ready-for-submission`, `submitted`, `accepted`, `published`, `withdrawn`. Record the status in `paper.jdn`, and change it only on an actual event or author decision.
