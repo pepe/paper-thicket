@@ -15,8 +15,8 @@
 
 | Path | Contents |
 |---|---|
-| `TELOS.md` | Whose condition this paper should change, and why |
-| `paper.md` | The paper, one sentence per line. Its front matter holds the bibliographic metadata |
+| `TELOS.md` | Whose condition this {{kind}} should change, and why |
+| `paper.md` | The {{kind}}, one sentence per line. Its front matter holds the bibliographic metadata |
 | `ledger.md` | Decisions, with stable IDs (`D-001`) |
 | `sources-log.md` | Every source proposed, who proposed it, and what became of it |
 | `references.bib` | Bibliography (BibTeX) of verified sources; cite as `[@key]` |
@@ -32,7 +32,7 @@
 
 1. The author writes `paper.md` and decides. Only the author commits to `main`, or a tool acting on his explicit instruction under his identity, with `Drafted-by:` naming the tool (for example, the initialization commit made by `/new-paper`).
 2. AI assistants work only on `edit/<yyyy-mm-dd>-<scope>` branches: language corrections (grammar, spelling and punctuation only) and drafts the author asked for, each commit marked with `Drafted-by:`. The author reviews and merges.
-3. Reviews are files in `reviews/`. They never edit the paper.
+3. Reviews are files in `reviews/`. They never edit the {{kind}}.
 4. Commits carry trailers: `Words:`, `Drafted-by:`, `Reviewed-by:`, `Refs:`.
 5. Versions live in the front matter: `draft` and `date` in `paper.md`, and `version` in `slides.md` if there are slides. Frozen states are annotated tags; a release gets its own tag. Each tag is recorded in `ledger.md`.
 6. A source enters `references.bib` only after the author has verified it; until then it stays `proposed` in `sources-log.md`.

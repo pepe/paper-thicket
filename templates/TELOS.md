@@ -6,7 +6,7 @@ Open. To be written by the author.
 
 Change this whenever your understanding changes, and record the change in `ledger.md`.
 
-## Who should be better off because this paper exists?
+## Who should be better off because this {{kind}} exists?
 
 _Open._
 

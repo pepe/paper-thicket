@@ -63,7 +63,7 @@ After the summary is confirmed, invite the author to write the paper's Telos now
 
 The questions, exactly as the headings in `TELOS.md`:
 
-1. Who should be better off because this paper exists?
+1. Who should be better off because this <kind> exists? (`<kind>` is the chosen kind.)
 2. In what respect: what is their condition now, and what should it be after reading?
 3. Why is that change worth it?
 4. Who else is affected, and does anyone lose something?
