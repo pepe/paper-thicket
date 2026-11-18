@@ -14,6 +14,7 @@ Scripts are written in Janet; nothing beyond Janet's standard library and `git` 
 | `init.janet` | Fills the templates into a new paper |
 | `words.janet` | Word count of a Markdown file: `janet words.janet paper.md` |
 | `reading-edition.janet` | Reading edition PDF: `janet reading-edition.janet paper.md build/<name>.pdf` |
+| `handout.janet` | Handout PDF of the report (A4) or of the slides (16:9): `janet handout.janet report\|slides [--ref <tag>] [--keep]` |
 | `templates/` | The files `init.janet` renders into the paper's root |
 | `extras/` | Optional templates that `init.janet` does not render; copy one into the paper when needed (`research-assistant-prompt.md`: a literature-search prompt with the provenance of its answers) |
 | `skills/` | The `new-paper` and `review-paper` skills, one folder per agent |
