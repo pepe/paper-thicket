@@ -18,7 +18,8 @@
 | `TELOS.md` | Whose condition this paper should change, and why |
 | `paper.md` | The paper, one sentence per line. Its front matter holds the bibliographic metadata |
 | `ledger.md` | Decisions, with stable IDs (`D-001`) |
-| `references.bib` | Bibliography (BibTeX); cite as `[@key]` |
+| `sources-log.md` | Every source proposed, who proposed it, and what became of it |
+| `references.bib` | Bibliography (BibTeX) of verified sources; cite as `[@key]` |
 | `paper.jdn` | Workflow state: status, scaffold version, submission and publication records |
 | `figures/` | Figures and their sources |
 | `reviews/` | Reviews, one file each |
@@ -34,4 +35,5 @@
 3. Reviews are files in `reviews/`. They never edit the paper.
 4. Commits carry trailers: `Words:`, `Drafted-by:`, `Reviewed-by:`, `Refs:`.
 5. Versions live in the front matter: `draft` and `date` in `paper.md`, and `version` in `slides.md` if there are slides. Frozen states are annotated tags; a release gets its own tag. Each tag is recorded in `ledger.md`.
-6. Status values: `concept`, `draft`, `revision`, `ready-for-submission`, `submitted`, `accepted`, `published`, `withdrawn`. Record the status in `paper.jdn`, and change it only on an actual event or author decision.
+6. A source enters `references.bib` only after the author has verified it; until then it stays `proposed` in `sources-log.md`.
+7. Status values: `concept`, `draft`, `revision`, `ready-for-submission`, `submitted`, `accepted`, `published`, `withdrawn`. Record the status in `paper.jdn`, and change it only on an actual event or author decision.

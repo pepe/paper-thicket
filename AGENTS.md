@@ -8,6 +8,7 @@
 - Commit trailers: `Drafted-by:`, `Reviewed-by:`, `Refs: D-###`, `Words:`.
 - `TELOS.md` holds the author's own words. Do not rewrite it.
 - Do not infer facts, consent, submission or publication from an assistant's suggestion. Record proposals as proposals.
+- Nothing enters `references.bib` before the author has verified it. Record every proposed source, with its fate, in `sources-log.md`.
 - Keep provenance: do not overwrite imported or historical material; put new interpretation in separate notes.
 - Do not read or commit anything in `private/` unless the author asks.
 - Scripts are written in Janet.
