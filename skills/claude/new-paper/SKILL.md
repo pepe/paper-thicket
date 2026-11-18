@@ -79,7 +79,7 @@ Rules:
 ### 4. Create
 
 1. `git clone ~/code/paper-thicket ~/papers/<slug>`
-2. In the new folder: `git remote rename origin thicket`
+2. In the new folder: `git remote rename origin thicket`, then `git branch --unset-upstream`, so that `main` does not track the scaffold.
 3. In the new folder: `janet init.janet --title "…" [--subtitle "…"] --slug <slug> --lang <language> --kind <kind> --author "<author>"`. If it exits non-zero, stop and show its output.
 4. If the author answered any Telos question, edit `TELOS.md`:
    - under each answered heading, replace `_Open._` with the answer, verbatim;
@@ -111,4 +111,4 @@ Do not suggest content, structure, venues or next steps for the paper.
 - Write no paper content.
 - Do not modify `paper-thicket` itself.
 - Do not push, add other remotes, create a Zenodo record or `CITATION.cff`, or set up CI or hooks.
-- Do not change Git configuration.
+- Do not change Git configuration: user identity, global or system settings. Unsetting the upstream of `main` in the new paper is part of the steps above.

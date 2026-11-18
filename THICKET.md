@@ -33,7 +33,7 @@ Papers keep `templates/`; do not delete it.
 The `/new-paper` skill does this. By hand:
 
 1. `git clone ~/code/paper-thicket ~/papers/<slug>`
-2. In the new folder: `git remote rename origin thicket`
+2. In the new folder: `git remote rename origin thicket`, then `git branch --unset-upstream`, so that a plain `git pull` or `git push` does not go to the scaffold.
 3. In the new folder:
 
    ```
@@ -46,6 +46,15 @@ The `/new-paper` skill does this. By hand:
    - It renders every file in `templates/` to the same path in the root, creates the empty folders `private/` and `build/`, and prints the files it wrote.
    - It does not commit and does not touch Git configuration or remotes.
 4. One commit: `Initialize paper: <title>`.
+
+### The paper's own remote
+
+When the paper gets a repository of its own, add it as `origin` and make `main` track it:
+
+- empty remote: `git remote add origin <url>`, then `git push -u origin main`;
+- remote that already has `main`: `git remote add origin <url>`, `git fetch origin`, then `git branch -u origin/main main`.
+
+Until then `main` has no upstream, and nothing defaults to `thicket`.
 
 Only the author commits to `main`, or a tool acting on his explicit instruction under his identity, with `Drafted-by:` naming the tool (for example, the initialization commit made by `/new-paper`).
 
@@ -73,7 +82,7 @@ When a skill changes, both copies are updated.
 
 ## Updates
 
-A paper takes scaffold updates with `git pull thicket main`.
+A paper takes scaffold updates with `git pull thicket main`, always naming the scaffold explicitly.
 `:thicket-version` in `paper.jdn` and the Scaffold row in `README.md` record the scaffold version the paper was initialized from; they are not updated on later pulls.
 Git history records each scaffold update the paper has taken.
 Templates change only here; existing papers are not regenerated.
