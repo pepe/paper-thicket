@@ -44,5 +44,5 @@
 3. Reviews are files in `reviews/`. They never edit the {{kind}}.
 4. Commits carry trailers: `Words:`, `Drafted-by:`, `Reviewed-by:`, `Refs:`.
 5. Versions live in the front matter: `draft` and `date` in `paper.md`, and `version` in `slides.md` if there are slides. Frozen states are annotated tags; a release gets its own tag. Each tag is recorded in `ledger.md`.
-6. A source enters `references.bib` only after the author has verified it; until then it stays `proposed` in `sources-log.md`.
+6. A source enters `references.bib` only after the author has verified it; until then it stays `proposed` in `sources-log.md`. It is `accepted` only after the author has reread it for the claim it supports: memory of a source, the author's or an assistant's, is not a check.
 7. Status values: `concept`, `draft`, `revision`, `ready-for-submission`, `submitted`, `accepted`, `published`, `withdrawn`. Record the status in `paper.jdn`, and change it only on an actual event or author decision.
