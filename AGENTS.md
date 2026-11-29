@@ -15,3 +15,4 @@
 - Scripts are written in Janet.
 - Scaffold files (`*.janet`, `templates/`, `extras/`, `skills/`, `THICKET.md`, `AGENTS.md`, `.gitignore`, `.gitattributes`) come from paper-thicket. Change them there, not in a paper.
 - If the workspace forbids deleting files, git cannot work cleanly there. Write files only and leave branching, commits and merges to the author.
+- Never merge into `main` or create tags. Prepare the branch and leave both to the author.
